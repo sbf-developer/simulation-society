@@ -58,8 +58,8 @@ export function buildings() {
   return m;
 }
 export function trees() {
-  const a = B(); a.cyl(.25, .42, 2.6, 0, 0, 0, '#6a5038', 5).ball(2.5, 0, 4.6, 0, '#5c8c42', 1.05).ball(2.0, 1.2, 5.8, .5, '#6b9c4c', 1, 0).ball(1.8, -1.2, 5.4, -.7, '#527f3c', 1, 0);
-  const c = B(); c.cyl(.22, .36, 2, 0, 0, 0, '#5d4530', 5); for (const [r, h, y] of [[2.5, 3.6, 1.5], [2, 3.3, 3.6], [1.35, 3, 5.6]]) c.cyl(0, r, h, 0, y, 0, y > 5 ? '#4f8054' : '#3f6d47', 7);
+  const a = B(); a.cyl(.25, .42, 2.6, 0, 0, 0, '#6a5038', 4).ball(2.6, 0, 4.6, 0, '#5c8c42', 1.05, 0).ball(1.7, .3, 6.9, -.6, '#639346', 1, 0).ball(2.0, 1.2, 5.8, .5, '#6b9c4c', 1, 0).ball(1.8, -1.2, 5.4, -.7, '#527f3c', 1, 0);
+  const c = B(); c.cyl(.22, .36, 2, 0, 0, 0, '#5d4530', 5); for (const [r, h, y] of [[2.5, 3.6, 1.5], [2, 3.3, 3.6], [1.35, 3, 5.6]]) c.cyl(0, r, h, 0, y, 0, y > 5 ? '#4f8054' : '#3f6d47', 6);
   return [a.done(), c.done()];
 }
 export function car() { const b = B(); b.box(1.9, .75, 4.3, 0, .4, 0, '#ffffff').box(1.65, .62, 2.2, 0, 1.15, -.2, '#33424c'); for (const x of [-.85, .85]) for (const z of [-1.35, 1.35]) b.box(.3, .66, .7, x, 0, z, '#1d1f21'); b.box(.4, .2, .1, -.6, .7, 2.16, '#fff3c4', 3).box(.4, .2, .1, .6, .7, 2.16, '#fff3c4', 3); return b.done(); }
@@ -71,9 +71,11 @@ export function person() {
   const put = (g, part, tone) => { g = g.index ? g.toNonIndexed() : g; P.push(...g.attributes.position.array); N.push(...g.attributes.normal.array); for (let i = 0; i < g.attributes.position.count; i++) { K.push(part); Q.push(tone); } };
   const bx = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z), taper = (a, b, h, x, y, z, s = 7) => new THREE.CylinderGeometry(a, b, h, s).translate(x, y, z);
   // tone: 0 skin, 1 top, 2 trousers, 3 hair, 4 shoes, 5 sign
-  put(taper(.21, .165, .56, 0, 1.17, 0, 8).scale(1.12, 1, .74), 0, 1); put(taper(.17, .175, .2, 0, .84, 0, 8).scale(1.1, 1, .8), 0, 2); put(taper(.05, .06, .1, 0, 1.48, 0, 6), 0, 0);
-  put(new THREE.IcosahedronGeometry(.125, 1).scale(.9, 1.12, .98).translate(0, 1.63, .01), 0, 0); put(new THREE.IcosahedronGeometry(.142, 0).scale(.95, .85, 1).translate(0, 1.695, -.022), 0, 3);
-  for (const s of [-1, 1]) { put(taper(.085, .062, .78, s * .1, .44, 0, 6), s < 0 ? 1 : 2, 2); put(bx(.1, .08, .24, s * .1, .04, .05), s < 0 ? 1 : 2, 4); put(taper(.055, .042, .56, s * .275, 1.13, 0, 6), s < 0 ? 3 : 4, 1); put(new THREE.IcosahedronGeometry(.05, 0).translate(s * .275, .82, 0), s < 0 ? 3 : 4, 0); }
+  // drawn from far away too: body, legs and hair come first, so that distant people can skip the rest
+  put(taper(.21, .165, .56, 0, 1.17, 0, 6).scale(1.12, 1, .74), 0, 1); put(taper(.17, .175, .2, 0, .84, 0, 6).scale(1.1, 1, .8), 0, 2); put(new THREE.IcosahedronGeometry(.142, 0).scale(.95, .85, 1).translate(0, 1.695, -.022), 0, 3);
+  for (const s of [-1, 1]) put(taper(.085, .062, .78, s * .1, .44, 0, 5), s < 0 ? 1 : 2, 2); const far = P.length / 3;
+  put(taper(.05, .06, .1, 0, 1.48, 0, 6), 0, 0); put(new THREE.IcosahedronGeometry(.125, 1).scale(.9, 1.12, .98).translate(0, 1.63, .01), 0, 0);
+  for (const s of [-1, 1]) { put(bx(.1, .08, .24, s * .1, .04, .05), s < 0 ? 1 : 2, 4); put(taper(.055, .042, .56, s * .275, 1.13, 0, 5), s < 0 ? 3 : 4, 1); put(new THREE.IcosahedronGeometry(.05, 0).translate(s * .275, .82, 0), s < 0 ? 3 : 4, 0); }
   put(bx(.05, 1.1, .05, .275, 1.7, .12), 5, 2); put(bx(.95, .6, .04, .275, 2.45, .14), 5, 5);
-  const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('part', new THREE.Float32BufferAttribute(K, 1)); g.setAttribute('tone', new THREE.Float32BufferAttribute(Q, 1)); return g;
+  const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('part', new THREE.Float32BufferAttribute(K, 1)); g.setAttribute('tone', new THREE.Float32BufferAttribute(Q, 1)); g.userData = { far, near: P.length / 3 }; return g;
 }
