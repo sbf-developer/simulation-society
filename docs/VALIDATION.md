@@ -8,6 +8,7 @@ Read this with care:
 - *imposed* rows only show that a mechanism works as written. *calibrated* rows show that tuning worked. *emergent* rows are the interesting ones: no parameter sets them, though the tuning may have nudged them.
 - The evidence ranges are deliberately broad summaries, set by hand from the named sources. The last four rows only test the direction of a difference between country types.
 - Several cited figures come from the abstracts and summaries of the studies, and some textbook ranges (OECD shares, firm failure rates, COVID projections) were not looked up again for this project. Check a source before you lean on it.
+- These checks cover the first 30 years. Over centuries, small yearly growth and inflation compound into huge sums, and booms and busts can get deeper than anything checked here. Treat runs beyond about 50 years as play.
 - The two misses: unemployment reacts too strongly to the business cycle. Firms here adjust staff faster than real firms, which mostly cut hours first.
 
 ## Levels and patterns (balanced country, 5,000 people, 8 worlds, 30 years)
