@@ -1,0 +1,4 @@
+{"name": "Basic income, paid for in two ways", "base": {"profile": "balanced", "population": 4000}, "years": 10, "window": [4, 10], "replicates": 12,
+ "arms": {"control": {}, "ubi_income_tax": {"set": {"ubi": 0.15, "social_floor": 0.1, "income_tax_low": 0.26, "income_tax_mid": 0.38, "income_tax_top": 0.52}},
+          "ubi_wealth_carbon": {"set": {"ubi": 0.15, "social_floor": 0.1, "wealth_tax": 0.03, "carbon_tax": 0.8, "vat": 0.22}}},
+ "metrics": ["gdp_per_capita", "participation", "gini_income", "poverty", "happiness", "inflation", "debt", "crime", "emissions"]}

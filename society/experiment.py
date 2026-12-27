@@ -84,7 +84,6 @@ def run(spec, progress=None, collect=None):
 
     def one(r):
         root = World(**{**base, "seed": seed0 + r})
-        root.set("inflation_target", next(p["value"] for p in root.policies() if p["name"] == "inflation_target"))
         out = {}
         for n in names:
             w = _run_arm(root.clone(), arms[n], years)

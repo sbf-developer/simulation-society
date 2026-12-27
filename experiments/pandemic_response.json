@@ -1,0 +1,5 @@
+{"name": "Responses to a new virus", "base": {"profile": "balanced", "population": 5000}, "years": 3, "window": [0, 3], "replicates": 12,
+ "arms": {"control": {"events": ["pandemic"], "set": {"vaccination": 0.3}},
+          "short_lockdown": {"events": ["pandemic"], "set": {"vaccination": 0.3, "lockdown": 0.7}, "schedule": [{"year": 0.5, "set": {"lockdown": 0}}]},
+          "long_lockdown_vaccines": {"events": ["pandemic"], "set": {"vaccination": 1, "lockdown": 0.6}, "schedule": [{"year": 1.5, "set": {"lockdown": 0}}]}},
+ "metrics": ["epidemic_deaths", "gdp", "unemployment", "stress", "happiness", "debt", "approval"]}

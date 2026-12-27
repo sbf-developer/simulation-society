@@ -1,0 +1,3 @@
+{"name": "Same worry, two answers: more police or longer sentences", "base": {"profile": "liberal_market", "population": 4000}, "years": 8, "window": [2, 8], "replicates": 12,
+ "arms": {"control": {}, "more_police": {"set": {"police_spending": 0.0195}}, "longer_sentences": {"set": {"sentence_severity": 5}}, "rehabilitation": {"set": {"rehabilitation": 0.9}}},
+ "metrics": ["crime", "violent_crime", "prison", "trust", "gov_spending", "employment", "happiness"]}

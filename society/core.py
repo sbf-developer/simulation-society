@@ -79,8 +79,9 @@ class World:
     def __init__(self, profile="balanced", population=5000, seed=1, burn_in=12, _ptr=None, **settings):
         self.lock = threading.RLock()
         if _ptr is not None:
-            self._p, self.config = _ptr, settings["config"]
+            self._p, self.config, self.log = _ptr, settings["config"], settings["log"]
             return
+        self.log = []
         if profile not in PROFILES:
             raise ValueError(f"Unknown profile {profile!r}. Choose from {', '.join(PROFILES)}")
         known = {"towns", "minority_share", "development", "resources", "inequality"}
@@ -95,7 +96,7 @@ class World:
     def clone(self):
         """An exact copy that can be steered separately: the basis of counterfactual experiments."""
         with self.lock:
-            return World(_ptr=_lib.soc_clone(self._p), config=dict(self.config))
+            return World(_ptr=_lib.soc_clone(self._p), config=dict(self.config), log=[dict(x) for x in self.log])
 
     def __del__(self):
         if getattr(self, "_p", None):
@@ -104,7 +105,12 @@ class World:
 
     def step(self, days=0, months=0, years=0):
         with self.lock:
-            _lib.soc_step(self._p, int(round(days + 30 * months + 360 * years)))
+            n = int(round(days + 30 * months + 360 * years))
+            _lib.soc_step(self._p, n)
+            if self.log and "step" in self.log[-1]:
+                self.log[-1]["step"] += n
+            else:
+                self.log.append({"step": n})
         return self
 
     def set(self, name, value):
@@ -112,12 +118,14 @@ class World:
         with self.lock:
             if not _lib.soc_set(self._p, name.encode(), float(value)):
                 raise ValueError(f"Unknown lever or parameter {name!r}, or not a number")
+            self.log.append({"set": name, "value": float(value)})
         return self
 
     def unlock(self, name="*"):
         """Hand a lever back to the elected government (only matters when elected_rule is 1)."""
         with self.lock:
             _lib.soc_unlock(self._p, name.encode())
+            self.log.append({"unlock": name})
 
     def event(self, name, magnitude=1.0, town=None):
         with self.lock:
@@ -127,10 +135,12 @@ class World:
                 t = names.index(town) if town in names else int(town)
             if not _lib.soc_event(self._p, name.encode(), float(magnitude), t):
                 raise ValueError(f"Unknown event {name!r}. Choose from {', '.join(EVENTS)}")
+            self.log.append({"event": name, "magnitude": float(magnitude), "town": town})
         return self
 
     def act(self, person, action, arg=""):
         with self.lock:
+            self.log.append({"act": action, "person": int(person), "arg": str(arg)})
             return _lib.soc_act(self._p, int(person), action.encode(), str(arg).encode()).decode()
 
     def view(self, what, arg=""):
@@ -162,7 +172,30 @@ class World:
         """Keep the world as it is but change its future luck."""
         with self.lock:
             _lib.soc_reseed(self._p, float(seed))
+            self.log.append({"reseed": seed})
         return self
+
+    def recipe(self):
+        """Everything needed to rebuild this exact world on the same engine build: its settings and what was done to it."""
+        return {"config": self.config, "log": self.log}
+
+    @staticmethod
+    def rebuild(recipe):
+        w = World(**recipe["config"])
+        for x in recipe["log"]:
+            if "step" in x:
+                w.step(days=x["step"])
+            elif "set" in x:
+                w.set(x["set"], x["value"])
+            elif "event" in x:
+                w.event(x["event"], x["magnitude"], x["town"])
+            elif "act" in x:
+                w.act(x["person"], x["act"], x["arg"])
+            elif "unlock" in x:
+                w.unlock(x["unlock"])
+            elif "reseed" in x:
+                w.reseed(x["reseed"])
+        return w
 
     def buffer(self, what):
         with self.lock:
