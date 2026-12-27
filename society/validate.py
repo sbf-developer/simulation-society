@@ -1,8 +1,10 @@
 """Checks the simulated society against published evidence and reports passes and misses alike.
 
-kind:  emergent   nobody typed this number in; it comes out of the interactions
+kind:  emergent   no parameter sets this number; it comes out of the interactions
        calibrated a parameter was tuned so that this comes out right (a check on the tuning, not evidence)
-       imposed    the study's number is itself a parameter (a check that the mechanism works as written)"""
+       imposed    the study's number is itself a parameter (a check that the mechanism works as written)
+
+The model was adjusted while these same tables were being watched, so none of this is a held-out test."""
 import json
 import math
 import sys

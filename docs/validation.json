@@ -1,0 +1,394 @@
+{
+ "stylised": [
+  {
+   "test": "Money accounting error / GDP",
+   "value": 2.74058e-13,
+   "low": 0,
+   "high": 1e-09,
+   "kind": "emergent",
+   "source": "Double-entry identity; must be zero up to rounding",
+   "ok": true
+  },
+  {
+   "test": "Real GDP growth per year",
+   "value": 0.01466208923169493,
+   "low": 0.008,
+   "high": 0.022,
+   "kind": "calibrated",
+   "source": "Rich countries: about 1-2% per person",
+   "ok": true
+  },
+  {
+   "test": "Volatility of yearly growth (sd)",
+   "value": 0.02756445643193587,
+   "low": 0.012,
+   "high": 0.035,
+   "kind": "emergent",
+   "source": "OECD business cycles: roughly 2-3%",
+   "ok": true
+  },
+  {
+   "test": "Unemployment, mean",
+   "value": 0.054963409013353115,
+   "low": 0.04,
+   "high": 0.09,
+   "kind": "calibrated",
+   "source": "OECD long-run range",
+   "ok": true
+  },
+  {
+   "test": "Unemployment, sd over time",
+   "value": 0.031007051605301053,
+   "low": 0.008,
+   "high": 0.03,
+   "kind": "emergent",
+   "source": "OECD: roughly 1-3 points",
+   "ok": false
+  },
+  {
+   "test": "Okun coefficient",
+   "value": -0.7584184774631868,
+   "low": -0.75,
+   "high": -0.2,
+   "kind": "emergent",
+   "source": "Ball, Leigh & Loungani 2013: around -0.4 to -0.5, varying by country",
+   "ok": false
+  },
+  {
+   "test": "Inflation, mean",
+   "value": 0.031437445998282645,
+   "low": 0.01,
+   "high": 0.035,
+   "kind": "calibrated",
+   "source": "2% target",
+   "ok": true
+  },
+  {
+   "test": "Consumption share of GDP",
+   "value": 0.6280689413946587,
+   "low": 0.5,
+   "high": 0.72,
+   "kind": "emergent",
+   "source": "OECD national accounts",
+   "ok": true
+  },
+  {
+   "test": "Investment share of GDP",
+   "value": 0.1787216541172107,
+   "low": 0.13,
+   "high": 0.25,
+   "kind": "emergent",
+   "source": "OECD national accounts (business investment and housing)",
+   "ok": true
+  },
+  {
+   "test": "Government revenue share of GDP",
+   "value": 0.32555232678041546,
+   "low": 0.28,
+   "high": 0.46,
+   "kind": "emergent",
+   "source": "OECD",
+   "ok": true
+  },
+  {
+   "test": "Disposable income Gini",
+   "value": 0.31505650890207715,
+   "low": 0.26,
+   "high": 0.38,
+   "kind": "calibrated",
+   "source": "OECD range 0.24-0.40",
+   "ok": true
+  },
+  {
+   "test": "Market income Gini",
+   "value": 0.4355575934718101,
+   "low": 0.42,
+   "high": 0.54,
+   "kind": "emergent",
+   "source": "OECD range about 0.42-0.52",
+   "ok": true
+  },
+  {
+   "test": "Wealth Gini",
+   "value": 0.653687990356083,
+   "low": 0.6,
+   "high": 0.88,
+   "kind": "emergent",
+   "source": "Household wealth surveys",
+   "ok": true
+  },
+  {
+   "test": "Relative poverty (50% of median)",
+   "value": 0.12119430100148368,
+   "low": 0.05,
+   "high": 0.17,
+   "kind": "emergent",
+   "source": "OECD range 0.05-0.18",
+   "ok": true
+  },
+  {
+   "test": "Firm size tail exponent",
+   "value": 0.8534255572761571,
+   "low": 0.8,
+   "high": 1.35,
+   "kind": "emergent",
+   "source": "Axtell 2001: about 1.06",
+   "ok": true
+  },
+  {
+   "test": "Yearly firm failure rate",
+   "value": 0.11636046735905045,
+   "low": 0.05,
+   "high": 0.15,
+   "kind": "emergent",
+   "source": "Business demography: about 8-12%",
+   "ok": true
+  },
+  {
+   "test": "Mincer return to a school year",
+   "value": 0.10047581836733863,
+   "low": 0.06,
+   "high": 0.13,
+   "kind": "imposed",
+   "source": "Psacharopoulos & Patrinos 2018: 9%",
+   "ok": true
+  },
+  {
+   "test": "Intergenerational earnings elasticity",
+   "value": 0.37754580415430267,
+   "low": 0.15,
+   "high": 0.55,
+   "kind": "emergent",
+   "source": "Corak 2013: 0.15 (Denmark) to 0.5 (UK, US)",
+   "ok": true
+  },
+  {
+   "test": "Life expectancy at birth",
+   "value": 77.87261606083086,
+   "low": 76,
+   "high": 84,
+   "kind": "calibrated",
+   "source": "Rich countries",
+   "ok": true
+  },
+  {
+   "test": "Life expectancy gap, richest vs poorest 1%, men",
+   "value": 14.538737499999996,
+   "low": 11,
+   "high": 18,
+   "kind": "calibrated",
+   "source": "Chetty et al. 2016: 14.6 years",
+   "ok": true
+  },
+  {
+   "test": "Same gap, women",
+   "value": 10.039800000000003,
+   "low": 7,
+   "high": 13,
+   "kind": "calibrated",
+   "source": "Chetty et al. 2016: 10.1 years",
+   "ok": true
+  },
+  {
+   "test": "Total fertility rate",
+   "value": 2.0308205452522254,
+   "low": 1.3,
+   "high": 2.1,
+   "kind": "calibrated",
+   "source": "Rich countries",
+   "ok": true
+  },
+  {
+   "test": "Life satisfaction (0-10)",
+   "value": 6.758799451038576,
+   "low": 5.8,
+   "high": 7.6,
+   "kind": "calibrated",
+   "source": "World Happiness Report, rich countries",
+   "ok": true
+  },
+  {
+   "test": "Prisoners per 100k",
+   "value": 154.82536817507417,
+   "low": 50,
+   "high": 260,
+   "kind": "emergent",
+   "source": "OECD median about 100-150",
+   "ok": true
+  },
+  {
+   "test": "Turnout",
+   "value": 0.7060459847922849,
+   "low": 0.5,
+   "high": 0.85,
+   "kind": "calibrated",
+   "source": "National elections in the OECD",
+   "ok": true
+  },
+  {
+   "test": "Home ownership",
+   "value": 0.5678999870178041,
+   "low": 0.42,
+   "high": 0.8,
+   "kind": "emergent",
+   "source": "OECD",
+   "ok": true
+  }
+ ],
+ "causal": [
+  {
+   "test": "Crime elasticity to police",
+   "value": -0.400369806862421,
+   "ci": [
+    -0.452786486888283,
+    -0.348861587946147
+   ],
+   "low": -0.8,
+   "high": -0.25,
+   "kind": "imposed",
+   "source": "Chalfin & McCrary: about -0.5 (cost-weighted)",
+   "ok": true
+  },
+  {
+   "test": "Crime elasticity to sentence length",
+   "value": -0.06487760430677698,
+   "ci": [
+    -0.09234207040213949,
+    -0.03792622460198402
+   ],
+   "low": -0.25,
+   "high": 0.05,
+   "kind": "imposed",
+   "source": "Nagin 1998; Chalfin & McCrary 2017: small",
+   "ok": true
+  },
+  {
+   "test": "Participation effect of a $1,000/month trial",
+   "value": -0.03834399916666666,
+   "ci": [
+    -0.04996887066007684,
+    -0.026719127673256488
+   ],
+   "low": -0.065,
+   "high": -0.015,
+   "kind": "calibrated",
+   "source": "Vivalt et al. 2024: -3.9 to -4.2 points",
+   "ok": true
+  },
+  {
+   "test": "Multiplier of public investment",
+   "value": 0.9322462888712361,
+   "ci": [
+    0.5958297417569494,
+    1.2686628359855228
+   ],
+   "low": 0.5,
+   "high": 2.0,
+   "kind": "emergent",
+   "source": "Gechert 2015: about 1.5; spending in general about 1",
+   "ok": true
+  },
+  {
+   "test": "Multiplier of transfers",
+   "value": 0.34133607131886406,
+   "ci": [
+    -0.26432568117985317,
+    0.9469978238175814
+   ],
+   "low": 0.1,
+   "high": 1.1,
+   "kind": "emergent",
+   "source": "Gechert 2015: 0.3-0.4 below spending; mean estimate about 0.4-0.7",
+   "ok": true
+  },
+  {
+   "test": "Emissions after a carbon price (+25% on fossil energy)",
+   "value": -0.20251993659487666,
+   "ci": [
+    -0.20874947074759168,
+    -0.19629040244216164
+   ],
+   "low": -0.21,
+   "high": -0.04,
+   "kind": "emergent",
+   "source": "Doebbeling-Hildebrandt et al. 2024: -4% to -21% in the first years",
+   "ok": true
+  },
+  {
+   "test": "Employment effect of a 30% higher minimum wage",
+   "value": -0.009081407312925185,
+   "ci": [
+    -0.014770772883116255,
+    -0.0033920417427341157
+   ],
+   "low": -0.015,
+   "high": 0.01,
+   "kind": "emergent",
+   "source": "Dube & Zipperer 2024: most studies find none or small job losses",
+   "ok": true
+  },
+  {
+   "test": "Deaths per 1000 in an unmitigated COVID-like wave",
+   "value": 8.186225597222222,
+   "ci": [
+    7.630394266920562,
+    8.742056927523883
+   ],
+   "low": 2.5,
+   "high": 12,
+   "kind": "emergent",
+   "source": "Early 2020 projections for rich countries: about 5-8 per 1000",
+   "ok": true
+  },
+  {
+   "test": "Same wave with a strict lockdown, share of deaths avoided",
+   "value": 0.8268465444586597,
+   "ci": null,
+   "low": 0.3,
+   "high": 1,
+   "kind": "emergent",
+   "source": "Direction and rough size only",
+   "ok": true
+  },
+  {
+   "test": "gini_income: liberal_market / nordic",
+   "value": 1.2443808727169816,
+   "ci": null,
+   "low": 1.08,
+   "high": 20,
+   "kind": "emergent",
+   "source": "Nordic countries are more equal",
+   "ok": true
+  },
+  {
+   "test": "trust: nordic / developing",
+   "value": 2.0237186505640716,
+   "ci": null,
+   "low": 1.08,
+   "high": 20,
+   "kind": "emergent",
+   "source": "Trust is highest in Nordic countries",
+   "ok": true
+  },
+  {
+   "test": "prison: liberal_market / nordic",
+   "value": 7.306665752544573,
+   "ci": null,
+   "low": 1.08,
+   "high": 20,
+   "kind": "emergent",
+   "source": "The US imprisons about 5-8 times more than Nordic countries",
+   "ok": true
+  },
+  {
+   "test": "mobility_ige: liberal_market / nordic",
+   "value": 1.3674688724447486,
+   "ci": null,
+   "low": 1.08,
+   "high": 20,
+   "kind": "emergent",
+   "source": "Corak 2013: less mobility in the US than in Denmark",
+   "ok": true
+  }
+ ]
+}

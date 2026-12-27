@@ -3,14 +3,14 @@ double giniY=.3;
 void crimeMonth(){
  double cops=0,adm=0;for(auto&f:F)if(f.alive){if(f.sector==POLICE)cops+=f.Leff;if(f.sector==ADMIN)adm+=f.Leff;}double pr=cops/max(1.0,popNow*.0058*max(.3,effAvg));policeQ=clamp(pr,.02,6);justiceQ=clamp(adm/max(1.0,popNow*.019*max(.3,effAvg)),.1,3);
  double det=std::pow(policeQ,-par.crime_police_elasticity)*std::pow(max(.1,pol.sentence_severity),-par.crime_severity_elasticity);
- for(int i=0;i<(int)P.size();i++){Person&p=P[i];if(!p.alive)continue;double a=age(p);if(p.prisonM>0){if(--p.prisonM==0){log(i,E_RELEASED);p.status=UNEMPLOYED;p.benefitLeft=0;p.stress=min(1.f,p.stress+.1f);}continue;}if(a<13||a>75)continue;
+ for(int i=0;i<(int)P.size();i++){Person&p=P[i];if(!p.alive)continue;double a=age(p);if(p.prisonM>0){if(--p.prisonM==0){log(i,E_RELEASED);p.status=p.enrolled?STUDENT:UNEMPLOYED;p.benefitLeft=0;p.stress=min(1.f,p.stress+.1f);}continue;}if(a<13||a>75)continue;
   double ac=a<19?(a-12)/7:std::exp(-(a-19)*.052);double x=-.55*p.t[CONS]-.35*p.t[AGRE]+.25*p.t[RISK]-.2*p.t[COG]-.2*p.t[PATI]+par.crime_poverty*clamp(-p.incomeZ,-1.5,2.5)+(p.status==UNEMPLOYED?.4:0)+(p.enrolled?-.35:0)+(p.partner>=0?-.35:0)+(p.convictions?.95-.6*pol.rehabilitation:0)+.8*(giniY-.3)*2-1.0*(p.trust-.5)+(H[p.hh].hungry?.6:0);
   int bad=0;for(int f:p.friends)if(f>=0&&P[f].convictions)bad++;x+=.22*bad;double h=.0088*par.crime_base*ac*(p.sex?.38:1.5)*std::exp(x)*det;if(U(i,80)>h)continue;
   commit(i);}
 }
 void commit(int i){Person&p=P[i];bool vio=U(i,81)<.14+.05*clamp(-p.t[AGRE],-1,2);fl.crimes++;p.crimes++;if(vio)fl.violent++;if(p.crimes<4)log(i,E_CRIME);int v=-1;for(int k=0;k<20;k++){int c=rng.i((int)P.size());if(P[c].alive&&c!=i&&P[c].town==p.town&&P[c].hh!=p.hh){v=c;break;}}
  if(v>=0){Person&q=P[v];q.stress=min(1.f,q.stress+(vio?.22f:.08f));q.trust=max(0.f,q.trust-.02f);log(v,E_VICTIM);if(vio){q.health=max(.05f,q.health-(float)(.05+.12*rng.u()));if(rng.u()<.0035)kill(v);}else if(H[q.hh].alive&&p.hh>=0){double t=min(max(0.0,H[q.hh].cash)*.12,avgWage*(.1+.5*rng.u()));H[q.hh].cash-=t;H[p.hh].cash+=t;}}
- double pc=(vio?.40:.16)*std::pow(policeQ,.35)*std::min(1.2,.5+.5*justiceQ)*(1-.4*corruption*(p.incomeZ>1?1:.2));if(rng.u()<pc){fl.convict++;p.convictions++;log(i,E_ARREST);double m=(vio?7:2.2)*std::exp(.5*rng.n())*(1+.25*min(4,p.convictions-1))*pol.sentence_severity;if(rng.u()<(vio?.5:.13)&&m>=1&&age(p)>=15){p.prisonM=(int)max(1.0,m);p.enrolled=false;leaveJob(i);p.status=PRISON;}}}
+ double pc=(vio?.40:.16)*std::pow(policeQ,.35)*std::min(1.2,.5+.5*justiceQ)*(1-.4*corruption*(p.incomeZ>1?1:.2));if(rng.u()<pc){fl.convict++;p.convictions++;log(i,E_ARREST);double m=(vio?7:2.2)*std::exp(.5*rng.n())*(1+.25*min(4,p.convictions-1))*pol.sentence_severity;if(rng.u()<(vio?.5:.13)&&m>=1&&age(p)>=15){p.prisonM=(int)max(1.0,m);if(age(p)>=pol.compulsory_age)p.enrolled=false;leaveJob(i);p.status=PRISON;}}}
 
 void socialMonth(){ // incomes ranks, wellbeing, trust, opinions, ties
  vector<std::pair<double,int>> r;r.reserve(H.size());for(int i=0;i<(int)H.size();i++)if(H[i].alive&&!H[i].mem.empty())r.push_back({H[i].perm/H[i].eq,i});std::sort(r.begin(),r.end());size_t n=r.size();vector<float> z(H.size(),0);for(size_t k=0;k<n;k++){double q=(k+.5)/n;z[r[k].second]=(float)(4.91*(std::pow(q,.14)-std::pow(1-q,.14)));}double med=n?r[n/2].first:1;medInc=med;double real=std::log(max(.05,med/cpi/(W0*.72)));

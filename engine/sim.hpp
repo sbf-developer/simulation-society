@@ -70,8 +70,8 @@ constexpr int NPOL=sizeof(POLREG)/sizeof(RegP),NPAR=sizeof(PARREG)/sizeof(RegB);
  X(trust,"Wellbeing","0-1","Mean generalised trust")\
  X(health,"Wellbeing","0-1","Mean health")\
  X(stress,"Wellbeing","0-1","Mean adult stress")\
- X(gdp,"Economy","x base","Real GDP, first month after burn-in = 100")\
- X(gdp_per_capita,"Economy","x base","Real GDP per person, first month after burn-in = 100")\
+ X(gdp,"Economy","start = 100","Real GDP, first month after burn-in = 100")\
+ X(gdp_per_capita,"Economy","start = 100","Real GDP per person, first month after burn-in = 100")\
  X(growth,"Economy","per year","Real GDP growth, year on year")\
  X(inflation,"Economy","per year","Consumer price inflation, year on year")\
  X(price_level,"Economy","index","Consumer price index")\
@@ -125,7 +125,7 @@ constexpr int NPOL=sizeof(POLREG)/sizeof(RegP),NPAR=sizeof(PARREG)/sizeof(RegB);
  X(turnout,"Politics","rate","Turnout at the last election")\
  X(protesters,"Politics","rate","Adults protesting this month")\
  X(regime,"Politics","0-1","Effective level of democracy")\
- X(emissions,"Environment","t/person index","Fossil emissions per person, base about 1")\
+ X(emissions,"Environment","index","Fossil emissions per person, base about 1")\
  X(renewables,"Environment","share","Renewable share of energy")\
  X(energy_price,"Environment","real index","Energy price over consumer prices")\
  X(food_price,"Environment","real index","Food price over consumer prices")\

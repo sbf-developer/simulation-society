@@ -49,9 +49,10 @@ def make_handler(hub, port):
             q = dict(urllib.parse.parse_qsl(url.query))
             try:
                 if url.path == "/api/ping":
-                    return self.reply(200, {"app": "simulation-society", "rev": hub.rev, "world": hub.current})
+                    return self.reply(200, {"app": "simulation-society", "rev": hub.rev, "world": hub.current, "twin": hub.current in hub.twins})
                 if url.path == "/api/view":
-                    return self.reply(200, hub.world.view(q["what"], q.get("arg", "")))
+                    w = hub.twins.get(hub.current) if q.get("twin") else hub.world
+                    return self.reply(200, w.view(q["what"], q.get("arg", "")) if w else None)
                 if url.path == "/api/buffer":
                     return self.reply(200, hub.world.buffer(q["what"]), "application/octet-stream")
                 name = "index.html" if url.path == "/" else urllib.parse.unquote(url.path.lstrip("/"))
@@ -121,5 +122,8 @@ def connect(port=PORT, **first):
     except (OSError, ValueError):
         from .tools import Hub
         hub = Hub(**first)
-        start(hub, port)
+        try:
+            start(hub, port)
+        except OSError:
+            raise SystemExit(f"Port {port} is used by another program. Try --port {port + 1}") from None
         return hub, False

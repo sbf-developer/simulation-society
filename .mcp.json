@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "society": { "command": "python3", "args": ["-m", "society", "mcp"] }
+  }
+}

@@ -48,6 +48,9 @@ TOOLS = [
     ("switch_world", "Make another world the current one.", _obj({"name": S}, ["name"])),
     ("list_worlds", "All worlds with date and key metrics.", _obj({})),
     ("compare_worlds", "Put the metrics of two worlds side by side.", _obj({"a": S, "b": S}, ["a", "b"])),
+    ("start_comparison", "Copy the current world as an untouched twin that moves forward in step with it, so that later changes can be compared with what would have happened anyway. One pair is one run: use run_experiment for evidence.", _obj({})),
+    ("get_comparison", "Metrics of the current world beside its untouched twin.", _obj({})),
+    ("stop_comparison", "Drop the twin.", _obj({})),
     ("run_experiment", "Controlled experiment on fresh societies with paired seeds. Gives effects with 95% intervals. The current world is not touched.",
      _obj({"arms": {"type": "object", "additionalProperties": ARM, "description": "arm name to arm; the control arm is added if you leave it out"}, "years": N, "replicates": I, "metrics": {"type": "array", "items": S},
            "window": {"type": "array", "items": N, "description": "years to average over, default the second half"}, "profile": {"type": "string", "enum": list(PROFILES)}, "population": I, "settings": LEVERS}, ["arms"])),
@@ -69,6 +72,7 @@ class Hub:
         self.lock = threading.RLock()
         self.worlds, self.current, self.rev = {}, "main", 0
         self.folder = Path(folder)
+        self.twins = {}
         self.worlds["main"] = World(**first)
 
     @property
@@ -168,6 +172,8 @@ class Hub:
         w = self.world
         a, day = w.metrics(), w.state()["day"]
         w.step(days=total)
+        if self.current in self.twins:
+            self.twins[self.current].step(days=total)
         self.rev += 1
         s = w.state()
         b = s["metrics"]
@@ -179,6 +185,22 @@ class Hub:
         self.rev += 1
         return {"result": r, "person": self.world.person(id) if r != "no such living person" else None}
 
+    def t_start_comparison(self):
+        self.twins[self.current] = self.world.clone()
+        self.rev += 1
+        return "An untouched twin now moves in step with this world"
+
+    def t_get_comparison(self):
+        if self.current not in self.twins:
+            raise ValueError("Start one first with start_comparison")
+        x, y = self.world.metrics(), self.twins[self.current].metrics()
+        return {k: {"this_world": _r(x[k]), "untouched_twin": _r(y[k])} for k in x}
+
+    def t_stop_comparison(self):
+        self.twins.pop(self.current, None)
+        self.rev += 1
+        return "ok"
+
     # ---- worlds
     def _room(self, name):
         if not name or len(name) > 60:
@@ -186,6 +208,8 @@ class Hub:
         if name not in self.worlds and len(self.worlds) >= self.MAX_WORLDS:
             old = next(k for k in self.worlds if k not in ("main", self.current))
             del self.worlds[old]
+            self.twins.pop(old, None)
+        self.twins.pop(name, None)
 
     def t_new_world(self, name, profile="balanced", population=5000, seed=1, settings=None):
         if not 300 <= int(population) <= 100000:
